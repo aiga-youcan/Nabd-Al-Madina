@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/departments"
+  method: POST
+  headers:
+    Authorization: Bearer {{agentToken}}
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "name": "Public Works"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  body:
+    type: text
+    content: |-
+      {
+        "data": {
+          "id": 1,
+          "name": "Public Works",
+          "created_at": "2026-01-01T00:00:00.000000Z"
+        }
+      }
+order: 1000

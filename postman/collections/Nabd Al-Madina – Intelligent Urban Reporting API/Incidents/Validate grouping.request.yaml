@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/incidents/validate-grouping"
+method: POST
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "signalement_ids": [1],
+      "incident_id": 1
+    }
+examples: ./.resources/Validate grouping.resources/examples
+order: 3000

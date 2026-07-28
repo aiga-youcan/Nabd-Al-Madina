@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/me"
+  method: GET
+  headers:
+    Authorization: Bearer {{token}}
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      {
+        "user": {
+          "id": 1,
+          "name": "Citoyen Demo",
+          "email": "citizen@example.com",
+          "role": "citizen",
+          "created_at": "2026-01-01T00:00:00.000000Z"
+        }
+      }
+order: 1000

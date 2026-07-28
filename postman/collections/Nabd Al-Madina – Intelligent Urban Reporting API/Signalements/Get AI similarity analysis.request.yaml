@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements/{{signalementId}}/similaires"
+method: GET
+headers:
+  Authorization: Bearer {{citizenToken}}
+  Accept: application/json
+examples: ./.resources/Get AI similarity analysis.resources/examples
+order: 5000

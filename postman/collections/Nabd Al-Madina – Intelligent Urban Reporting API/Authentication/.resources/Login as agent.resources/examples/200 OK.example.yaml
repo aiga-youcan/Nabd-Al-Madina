@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "email": "agent@example.com",
+        "password": "secret123"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Logged in successfully.",
+        "token": "<sanctum_token>",
+        "user": {
+          "id": 2,
+          "name": "Agent Demo",
+          "email": "agent@example.com",
+          "role": "agent",
+          "created_at": "2026-01-01T00:00:00.000000Z"
+        }
+      }
+order: 1000

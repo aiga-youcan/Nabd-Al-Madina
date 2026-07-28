@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements/{{signalementId}}/similaires"
+method: GET
+headers:
+  Authorization: Bearer {{citizenToken}}
+  Accept: application/json
+order: 3000

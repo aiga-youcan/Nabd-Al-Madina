@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements?status=new&priority=medium&search=street&date=2026-07-28&page=1"
+method: GET
+headers:
+  Authorization: Bearer {{citizenToken}}
+  Accept: application/json
+queryParams:
+  status: new
+  priority: medium
+  search: street
+  date: 2026-07-28
+  page: "1"
+examples: ./.resources/List signalements (citizen view).resources/examples
+order: 1000

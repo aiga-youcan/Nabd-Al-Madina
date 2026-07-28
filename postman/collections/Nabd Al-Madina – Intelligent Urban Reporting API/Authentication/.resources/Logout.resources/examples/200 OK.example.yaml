@@ -1,0 +1,17 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/logout"
+  method: POST
+  headers:
+    Authorization: Bearer {{token}}
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Logged out successfully."
+      }
+order: 1000

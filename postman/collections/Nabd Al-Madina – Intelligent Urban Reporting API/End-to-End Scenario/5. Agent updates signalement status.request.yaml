@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements/{{signalementId}}/status"
+method: PATCH
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "resolved"
+    }
+order: 5000

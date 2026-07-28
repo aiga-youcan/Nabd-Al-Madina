@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/incidents"
+method: POST
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Streetlight outage",
+      "description": "Multiple reports for streetlight outage",
+      "status": "open"
+    }
+examples: ./.resources/Create incident.resources/examples
+order: 2000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/departments/{{departmentId}}"
+method: PUT
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Public Works Updated"
+    }
+examples: ./.resources/Update department.resources/examples
+order: 4000

@@ -1,0 +1,785 @@
+{
+  "info": {
+    "name": "Nabd Al-Madina – Intelligent Urban Reporting API",
+    "description": "Complete Postman collection for the Laravel REST API, including auth, CRUD, filtering, pagination, uploads, and an end-to-end reporting workflow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "citizenToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "agentToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "signalementId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "departmentId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "incidentId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register citizen",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Citoyen Demo\",\n  \"email\": \"citizen@example.com\",\n  \"password\": \"secret123\",\n  \"role\": \"citizen\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "register"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Citoyen Demo\",\n  \"email\": \"citizen@example.com\",\n  \"password\": \"secret123\",\n  \"role\": \"citizen\"\n}"
+                },
+                "url": { "raw": "{{baseUrl}}/api/register" }
+              },
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"message\": \"Registered successfully.\",\n  \"token\": \"<sanctum_token>\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Citoyen Demo\",\n    \"email\": \"citizen@example.com\",\n    \"role\": \"citizen\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Agent Demo\",\n  \"email\": \"agent@example.com\",\n  \"password\": \"secret123\",\n  \"role\": \"agent\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "register"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"message\": \"Registered successfully.\",\n  \"token\": \"<sanctum_token>\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Agent Demo\",\n    \"email\": \"agent@example.com\",\n    \"role\": \"agent\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"citizen@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('citizenToken', json.token);",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "}",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Logged in successfully.\",\n  \"token\": \"<sanctum_token>\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Citoyen Demo\",\n    \"email\": \"citizen@example.com\",\n    \"role\": \"citizen\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login as agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"agent@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('agentToken', json.token);",
+                  "}",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Logged in successfully.\",\n  \"token\": \"<sanctum_token>\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Agent Demo\",\n    \"email\": \"agent@example.com\",\n    \"role\": \"agent\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get current user",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "me"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Citoyen Demo\",\n    \"email\": \"citizen@example.com\",\n    \"role\": \"citizen\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logout"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Logged out successfully.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Signalements",
+      "item": [
+        {
+          "name": "List signalements (citizen view)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements?status=new&priority=medium&search=street&date=2026-07-28&page=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements"],
+              "query": [
+                { "key": "status", "value": "new" },
+                { "key": "priority", "value": "medium" },
+                { "key": "search", "value": "street" },
+                { "key": "date", "value": "2026-07-28" },
+                { "key": "page", "value": "1" }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"description\": \"Broken streetlight on Main Street\",\n      \"latitude\": 31.2,\n      \"longitude\": 35.3,\n      \"photo_url\": null,\n      \"category\": \"Unknown\",\n      \"priority\": \"medium\",\n      \"urgency\": 3,\n      \"summary\": \"Broken streetlight on Main Street\",\n      \"status\": \"new\",\n      \"user\": {\n        \"id\": 1,\n        \"name\": \"Citoyen Demo\",\n        \"email\": \"citizen@example.com\",\n        \"role\": \"citizen\",\n        \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n      },\n      \"department\": null,\n      \"incident\": null,\n      \"created_at\": \"2026-07-28T00:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http://localhost:8000/api/signalements?page=1\",\n    \"last\": \"http://localhost:8000/api/signalements?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"path\": \"http://localhost:8000/api/signalements\",\n    \"per_page\": 10,\n    \"to\": 1,\n    \"total\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create signalement",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "description", "value": "Broken streetlight on Main Street near the school.", "type": "text" },
+                { "key": "latitude", "value": "31.2", "type": "text" },
+                { "key": "longitude", "value": "35.3", "type": "text" },
+                { "key": "photo", "type": "file", "src": [] }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('signalementId', json.data.id);",
+                  "}",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"description\": \"Broken streetlight on Main Street near the school.\",\n    \"latitude\": 31.2,\n    \"longitude\": 35.3,\n    \"photo_url\": \"http://localhost:8000/storage/photos/example.jpg\",\n    \"category\": \"Unknown\",\n    \"priority\": \"medium\",\n    \"urgency\": 3,\n    \"summary\": \"Broken streetlight on Main Street near the school.\",\n    \"status\": \"new\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Citoyen Demo\",\n      \"email\": \"citizen@example.com\",\n      \"role\": \"citizen\",\n      \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n    },\n    \"department\": null,\n    \"incident\": null,\n    \"created_at\": \"2026-07-28T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get single signalement",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"description\": \"Broken streetlight on Main Street near the school.\",\n    \"latitude\": 31.2,\n    \"longitude\": 35.3,\n    \"photo_url\": \"http://localhost:8000/storage/photos/example.jpg\",\n    \"category\": \"Unknown\",\n    \"priority\": \"medium\",\n    \"urgency\": 3,\n    \"summary\": \"Broken streetlight on Main Street near the school.\",\n    \"status\": \"new\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Citoyen Demo\",\n      \"email\": \"citizen@example.com\",\n      \"role\": \"citizen\",\n      \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n    },\n    \"department\": null,\n    \"incident\": null,\n    \"created_at\": \"2026-07-28T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update signalement",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "description", "value": "Broken streetlight on Main Street near the school. Updated description.", "type": "text" },
+                { "key": "latitude", "value": "31.2", "type": "text" },
+                { "key": "longitude", "value": "35.3", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"description\": \"Broken streetlight on Main Street near the school. Updated description.\",\n    \"latitude\": 31.2,\n    \"longitude\": 35.3,\n    \"photo_url\": \"http://localhost:8000/storage/photos/example.jpg\",\n    \"category\": \"Unknown\",\n    \"priority\": \"medium\",\n    \"urgency\": 3,\n    \"summary\": \"Broken streetlight on Main Street near the school.\",\n    \"status\": \"new\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Citoyen Demo\",\n      \"email\": \"citizen@example.com\",\n      \"role\": \"citizen\",\n      \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n    },\n    \"department\": null,\n    \"incident\": null,\n    \"created_at\": \"2026-07-28T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get AI similarity analysis",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}/similaires",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}", "similaires"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"signalement_id\": 1,\n  \"analysis\": {\n    \"similar\": false,\n    \"score\": 0,\n    \"reason\": \"No comparable signalements found.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update signalement status by agent",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}", "status"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"description\": \"Broken streetlight on Main Street near the school. Updated description.\",\n    \"latitude\": 31.2,\n    \"longitude\": 35.3,\n    \"photo_url\": \"http://localhost:8000/storage/photos/example.jpg\",\n    \"category\": \"Unknown\",\n    \"priority\": \"medium\",\n    \"urgency\": 3,\n    \"summary\": \"Broken streetlight on Main Street near the school.\",\n    \"status\": \"in_progress\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Citoyen Demo\",\n      \"email\": \"citizen@example.com\",\n      \"role\": \"citizen\",\n      \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n    },\n    \"department\": null,\n    \"incident\": null,\n    \"created_at\": \"2026-07-28T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete signalement",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Signalement deleted successfully.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "List departments",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments?page=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments"],
+              "query": [
+                { "key": "page", "value": "1" }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Public Works\",\n      \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http://localhost:8000/api/departments?page=1\",\n    \"last\": \"http://localhost:8000/api/departments?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"path\": \"http://localhost:8000/api/departments\",\n    \"per_page\": 10,\n    \"to\": 1,\n    \"total\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Public Works\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Public Works\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get department",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{departmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "{{departmentId}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Public Works\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Public Works Updated\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{departmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "{{departmentId}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Public Works Updated\",\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete department",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{departmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "{{departmentId}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Department deleted successfully.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Incidents",
+      "item": [
+        {
+          "name": "List incidents",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/incidents?page=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "incidents"],
+              "query": [
+                { "key": "page", "value": "1" }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"Streetlight outage\",\n      \"description\": \"Multiple reports for streetlight outage\",\n      \"status\": \"open\",\n      \"signalements_count\": 1,\n      \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http://localhost:8000/api/incidents?page=1\",\n    \"last\": \"http://localhost:8000/api/incidents?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"path\": \"http://localhost:8000/api/incidents\",\n    \"per_page\": 10,\n    \"to\": 1,\n    \"total\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create incident",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Streetlight outage\",\n  \"description\": \"Multiple reports for streetlight outage\",\n  \"status\": \"open\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/incidents",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "incidents"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"title\": \"Streetlight outage\",\n    \"description\": \"Multiple reports for streetlight outage\",\n    \"status\": \"open\",\n    \"signalements_count\": 0,\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Validate grouping",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"signalement_ids\": [1],\n  \"incident_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/incidents/validate-grouping",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "incidents", "validate-grouping"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Grouping validated successfully.\",\n  \"incident\": {\n    \"id\": 1,\n    \"title\": \"Streetlight outage\",\n    \"description\": \"Multiple reports for streetlight outage\",\n    \"status\": \"open\",\n    \"signalements_count\": 1,\n    \"created_at\": \"2026-01-01T00:00:00.000000Z\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "End-to-End Scenario",
+      "description": "Create a signalement as a citizen, let the AI classify it, detect similarity, have an agent validate the incident grouping, and update the status.",
+      "item": [
+        {
+          "name": "1. Citizen creates signalement",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "description", "value": "Broken streetlight on Main Street near the school.", "type": "text" },
+                { "key": "latitude", "value": "31.2", "type": "text" },
+                { "key": "longitude", "value": "35.3", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('signalementId', json.data.id);",
+                  "}",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. AI classification is returned on creation",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}"]
+            }
+          }
+        },
+        {
+          "name": "3. Similarity detection",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}/similaires",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}", "similaires"]
+            }
+          }
+        },
+        {
+          "name": "4. Agent validates incident grouping",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"signalement_ids\": [{{signalementId}}],\n  \"title\": \"Streetlight outage\",\n  \"description\": \"Multiple reports for streetlight outage\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/incidents/validate-grouping",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "incidents", "validate-grouping"]
+            }
+          }
+        },
+        {
+          "name": "5. Agent updates signalement status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{agentToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/signalements/{{signalementId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "signalements", "{{signalementId}}", "status"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

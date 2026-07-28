@@ -1,0 +1,17 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/signalements/{{signalementId}}"
+  method: DELETE
+  headers:
+    Authorization: Bearer {{agentToken}}
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Signalement deleted successfully."
+      }
+order: 1000

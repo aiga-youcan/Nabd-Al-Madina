@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements/{{signalementId}}"
+method: PUT
+headers:
+  Authorization: Bearer {{citizenToken}}
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - type: text
+      key: description
+      value: Broken streetlight on Main Street near the school. Updated description.
+    - type: text
+      key: latitude
+      value: "31.2"
+    - type: text
+      key: longitude
+      value: "35.3"
+examples: ./.resources/Update signalement.resources/examples
+order: 4000

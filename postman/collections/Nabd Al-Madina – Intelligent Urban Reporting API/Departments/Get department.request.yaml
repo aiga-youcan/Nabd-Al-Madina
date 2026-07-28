@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/departments/{{departmentId}}"
+method: GET
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+examples: ./.resources/Get department.resources/examples
+order: 3000

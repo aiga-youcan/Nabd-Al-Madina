@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "agent@example.com",
+      "password": "secret123"
+    }
+scripts:
+  - type: afterResponse
+    code: |
+      const json = pm.response.json();
+      if (json.token) {
+        pm.collectionVariables.set('agentToken', json.token);
+      }
+    language: text/javascript
+examples: ./.resources/Login as agent.resources/examples
+order: 4000

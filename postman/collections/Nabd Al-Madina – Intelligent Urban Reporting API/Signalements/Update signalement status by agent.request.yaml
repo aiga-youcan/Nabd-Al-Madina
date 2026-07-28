@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements/{{signalementId}}/status"
+method: PATCH
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "in_progress"
+    }
+examples: ./.resources/Update signalement status by agent.resources/examples
+order: 6000

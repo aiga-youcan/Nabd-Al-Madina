@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: a4bfeae9-99a2-46e7-8064-ecac5d692e20
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Nabd Al-Madina – Intelligent Urban Reporting API: 4b4b63a1-a995-40ae-9c80-6ccde9ca83a0
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

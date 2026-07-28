@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/departments"
+method: POST
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Public Works"
+    }
+examples: ./.resources/Create department.resources/examples
+order: 2000

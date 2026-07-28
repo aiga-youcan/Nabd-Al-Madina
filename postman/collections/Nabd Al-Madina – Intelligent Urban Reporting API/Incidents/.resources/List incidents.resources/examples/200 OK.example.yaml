@@ -1,0 +1,43 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/incidents?page=1"
+  method: GET
+  headers:
+    Authorization: Bearer {{agentToken}}
+    Accept: application/json
+  queryParams:
+    page: "1"
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      {
+        "data": [
+          {
+            "id": 1,
+            "title": "Streetlight outage",
+            "description": "Multiple reports for streetlight outage",
+            "status": "open",
+            "signalements_count": 1,
+            "created_at": "2026-01-01T00:00:00.000000Z"
+          }
+        ],
+        "links": {
+          "first": "http://localhost:8000/api/incidents?page=1",
+          "last": "http://localhost:8000/api/incidents?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "path": "http://localhost:8000/api/incidents",
+          "per_page": 10,
+          "to": 1,
+          "total": 1
+        }
+      }
+order: 1000

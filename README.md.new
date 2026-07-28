@@ -1,0 +1,69 @@
+# Nabd Al-Madina – Intelligent Urban Reporting API
+
+A simple Laravel REST API for reporting urban issues such as road problems, lighting, water issues, accessibility concerns, and waste management. The project uses Sanctum for authentication, Gates and Policies for authorization, and a simple AI-based classification fallback for signalements.
+
+## Features
+- User registration and login with Sanctum
+- Citizen and agent roles
+- CRUD for signalements, departments, and incidents
+- AI-based classification for new signalements
+- Similarity analysis endpoint for duplicate-like reports
+- Incident grouping validation endpoint
+- Pagination and filtering
+
+## Installation
+1. Clone the project
+2. Copy `.env.example` to `.env`
+3. Configure your database and app key
+4. Run:
+   ```bash
+   composer install
+   php artisan migrate
+   php artisan db:seed
+   php artisan storage:link
+   php artisan serve
+   ```
+
+## Environment variables
+- `DB_CONNECTION`
+- `DB_HOST`
+- `DB_PORT`
+- `DB_DATABASE`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `APP_KEY`
+
+## Sanctum
+Sanctum is enabled for token-based authentication. Send the token in the `Authorization` header as `Bearer <token>`.
+
+## AI setup
+The AI classification uses Laravel AI. If no provider is configured, the app falls back to safe default values so the API still works.
+
+## Endpoints
+- `POST /register`
+- `POST /login`
+- `POST /logout`
+- `GET /me`
+- `GET /signalements`
+- `POST /signalements`
+- `GET /signalements/{id}`
+- `PUT /signalements/{id}`
+- `DELETE /signalements/{id}`
+- `PATCH /signalements/{id}/status`
+- `GET /signalements/{id}/similaires`
+- `GET /departments`
+- `POST /departments`
+- `PUT /departments/{id}`
+- `DELETE /departments/{id}`
+- `GET /incidents`
+- `POST /incidents`
+- `PUT /incidents/{id}`
+- `DELETE /incidents/{id}`
+- `POST /incidents/validate-grouping`
+
+## Demo scenario
+1. Register a citizen account.
+2. Create a signalement.
+3. Login as an agent.
+4. Review and update the signalement status.
+5. Validate grouping into an incident.

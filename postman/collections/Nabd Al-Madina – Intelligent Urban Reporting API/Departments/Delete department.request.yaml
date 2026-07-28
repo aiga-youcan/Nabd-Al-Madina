@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/departments/{{departmentId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+examples: ./.resources/Delete department.resources/examples
+order: 5000

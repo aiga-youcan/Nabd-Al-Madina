@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements/{{signalementId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+examples: ./.resources/Delete signalement.resources/examples
+order: 7000

@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Agent Demo",
+      "email": "agent@example.com",
+      "password": "secret123",
+      "role": "agent"
+    }
+examples: ./.resources/Register agent.resources/examples
+order: 2000

@@ -1,0 +1,61 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/signalements?status=new&priority=medium&search=street&date=2026-07-28&page=1"
+  method: GET
+  headers:
+    Authorization: Bearer {{citizenToken}}
+    Accept: application/json
+  queryParams:
+    status: new
+    priority: medium
+    search: street
+    date: 2026-07-28
+    page: "1"
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      {
+        "data": [
+          {
+            "id": 1,
+            "description": "Broken streetlight on Main Street",
+            "latitude": 31.2,
+            "longitude": 35.3,
+            "photo_url": null,
+            "category": "Unknown",
+            "priority": "medium",
+            "urgency": 3,
+            "summary": "Broken streetlight on Main Street",
+            "status": "new",
+            "user": {
+              "id": 1,
+              "name": "Citoyen Demo",
+              "email": "citizen@example.com",
+              "role": "citizen",
+              "created_at": "2026-01-01T00:00:00.000000Z"
+            },
+            "department": null,
+            "incident": null,
+            "created_at": "2026-07-28T00:00:00.000000Z"
+          }
+        ],
+        "links": {
+          "first": "http://localhost:8000/api/signalements?page=1",
+          "last": "http://localhost:8000/api/signalements?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "path": "http://localhost:8000/api/signalements",
+          "per_page": 10,
+          "to": 1,
+          "total": 1
+        }
+      }
+order: 1000

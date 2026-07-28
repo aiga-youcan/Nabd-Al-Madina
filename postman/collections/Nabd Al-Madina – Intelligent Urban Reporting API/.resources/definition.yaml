@@ -1,0 +1,11 @@
+$kind: collection
+name: Nabd Al-Madina – Intelligent Urban Reporting API
+description: Complete Postman collection for the Laravel REST API, including auth, CRUD, filtering, pagination, uploads, and an end-to-end reporting workflow.
+variables:
+  baseUrl: http://127.0.0.1:8000
+  token: ""
+  citizenToken: ""
+  agentToken: ""
+  signalementId: "1"
+  departmentId: "1"
+  incidentId: "1"

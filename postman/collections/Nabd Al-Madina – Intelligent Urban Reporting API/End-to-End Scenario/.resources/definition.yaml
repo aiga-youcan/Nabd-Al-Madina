@@ -1,0 +1,3 @@
+$kind: collection
+description: Create a signalement as a citizen, let the AI classify it, detect similarity, have an agent validate the incident grouping, and update the status.
+order: 5000

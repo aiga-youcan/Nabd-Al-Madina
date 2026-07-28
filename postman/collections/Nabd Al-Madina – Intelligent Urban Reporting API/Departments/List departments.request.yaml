@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/departments?page=1"
+method: GET
+headers:
+  Authorization: Bearer {{agentToken}}
+  Accept: application/json
+queryParams:
+  page: "1"
+examples: ./.resources/List departments.resources/examples
+order: 1000

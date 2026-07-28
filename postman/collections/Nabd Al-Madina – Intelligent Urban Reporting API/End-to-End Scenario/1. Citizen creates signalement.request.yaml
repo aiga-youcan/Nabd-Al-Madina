@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/signalements"
+method: POST
+headers:
+  Authorization: Bearer {{citizenToken}}
+  Accept: application/json
+body:
+  type: formdata
+  content:
+    - type: text
+      key: description
+      value: Broken streetlight on Main Street near the school.
+    - type: text
+      key: latitude
+      value: "31.2"
+    - type: text
+      key: longitude
+      value: "35.3"
+scripts:
+  - type: afterResponse
+    code: |
+      const json = pm.response.json();
+      if (json.data && json.data.id) {
+        pm.collectionVariables.set('signalementId', json.data.id);
+      }
+    language: text/javascript
+order: 1000

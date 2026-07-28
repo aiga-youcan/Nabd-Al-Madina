@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/me"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+  Accept: application/json
+examples: ./.resources/Get current user.resources/examples
+order: 5000
