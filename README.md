@@ -1,59 +1,387 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏙️ Nabd Al-Madina
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📌 Description
 
-## About Laravel
+Nabd Al-Madina est une API REST développée avec Laravel permettant aux citoyens de signaler les problèmes urbains (nid-de-poule, éclairage public défectueux, fuite d'eau, déchets, arbre tombé, accessibilité, etc.).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+L'objectif principal est de centraliser les signalements et d'utiliser l'intelligence artificielle (Laravel AI) afin de :
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Classifier automatiquement chaque signalement.
+- Déterminer son niveau de priorité.
+- Estimer son degré d'urgence.
+- Identifier le département municipal concerné.
+- Détecter les doublons potentiels afin de proposer un regroupement dans un Incident.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Le regroupement proposé par l'IA doit toujours être validé par un agent municipal.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# Technologies
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Laravel 13
+- PHP 8.3+
+- MySQL
+- Laravel Sanctum
+- Laravel AI
+- API Resources
+- Form Requests
+- Policies & Gates
+- Postman
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+# Fonctionnalités
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Authentification
 
-```bash
-composer require laravel/boost --dev
+- Inscription
+- Connexion
+- Déconnexion
+- Authentification Sanctum
 
-php artisan boost:install
+---
+
+## Gestion des utilisateurs
+
+Deux rôles :
+
+- Citoyen
+- Agent municipal
+
+Permissions :
+
+### Citoyen
+
+- Créer un signalement
+- Voir uniquement ses signalements
+
+### Agent
+
+- Voir tous les signalements
+- Modifier le statut
+- Affecter un département
+- Valider un regroupement
+- Gérer les incidents
+
+---
+
+## Signalements
+
+Chaque signalement possède :
+
+- Description
+- Latitude
+- Longitude
+- Photo (optionnelle)
+- Catégorie
+- Priorité
+- Urgence
+- Résumé IA
+- Département
+- Statut
+
+---
+
+## Incidents
+
+Un Incident regroupe plusieurs signalements concernant le même problème.
+
+Un signalement peut appartenir à un seul Incident.
+
+---
+
+## Départements
+
+Exemples :
+
+- Voirie
+- Eau
+- Éclairage
+- Espaces verts
+- Accessibilité
+
+---
+
+# Intelligence Artificielle
+
+Lors de la création d'un signalement :
+
+L'IA extrait automatiquement :
+
+- category
+- priority
+- urgency
+- summary
+- department
+
+Exemple :
+
+Entrée :
+
+> Il y a un énorme trou devant l'école Mohammed V.
+
+Sortie :
+
+```json
+{
+    "category":"Voirie",
+    "priority":"high",
+    "urgency":5,
+    "summary":"Nid-de-poule devant une école",
+    "department":"Voirie"
+}
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+# Détection des doublons
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Après la classification :
 
-## Code of Conduct
+Le système recherche :
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Même catégorie
+- Signalements ouverts
+- Rayon de 500 mètres
 
-## Security Vulnerabilities
+Ces résultats sont envoyés à l'IA.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+L'IA retourne :
 
-## License
+```json
+[
+    {
+        "id":12,
+        "score":94,
+        "duplicate":true
+    }
+]
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# Nabd-Al-Madina
+L'agent municipal décide ensuite :
+
+- créer un Incident
+- rattacher au même Incident
+- ignorer la suggestion
+
+---
+
+# Base de données
+
+## Users
+
+- id
+- name
+- email
+- password
+- role
+
+---
+
+## Signalements
+
+- id
+- user_id
+- incident_id
+- departement_id
+- description
+- latitude
+- longitude
+- photo
+- category
+- priority
+- urgency
+- summary
+- status
+
+---
+
+## Incidents
+
+- id
+- titre
+- description
+
+---
+
+## Departements
+
+- id
+- nom
+- description
+
+---
+
+# Relations
+
+User
+
+1 ---- N Signalement
+
+Departement
+
+1 ---- N Signalement
+
+Incident
+
+1 ---- N Signalement
+
+---
+
+# Installation
+
+Cloner le projet
+
+```bash
+git clone https://github.com/organisation/Nabd-Al-Madina.git
+```
+
+Installer les dépendances
+
+```bash
+composer install
+```
+
+Copier le fichier .env
+
+```bash
+cp .env.example .env
+```
+
+Générer la clé
+
+```bash
+php artisan key:generate
+```
+
+Configurer la base de données.
+
+Exécuter les migrations
+
+```bash
+php artisan migrate
+```
+
+Exécuter les seeders
+
+```bash
+php artisan db:seed
+```
+
+Installer Sanctum
+
+```bash
+php artisan install:api
+```
+
+Lancer le serveur
+
+```bash
+php artisan serve
+```
+
+---
+
+# Variables d'environnement
+
+```
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+
+OPENAI_API_KEY=
+
+AI_MODEL=
+```
+
+---
+
+# API Endpoints
+
+## Auth
+
+POST /api/register
+
+POST /api/login
+
+POST /api/logout
+
+---
+
+## Signalements
+
+GET /api/signalements
+
+POST /api/signalements
+
+GET /api/signalements/{id}
+
+PUT /api/signalements/{id}
+
+DELETE /api/signalements/{id}
+
+---
+
+## Incidents
+
+GET /api/incidents
+
+POST /api/incidents
+
+PUT /api/incidents/{id}
+
+DELETE /api/incidents/{id}
+
+---
+
+## Départements
+
+GET /api/departements
+
+POST /api/departements
+
+PUT /api/departements/{id}
+
+DELETE /api/departements/{id}
+
+---
+
+## Similarité
+
+GET /api/signalements/{id}/similaires
+
+POST /api/incidents/merge
+
+---
+
+# Réponse HTTP
+
+200 OK
+
+201 Created
+
+401 Unauthorized
+
+403 Forbidden
+
+404 Not Found
+
+422 Validation Error
+
+500 Internal Server Error
+
+---
+
+# Tests
+
+Les endpoints peuvent être testés avec Postman.
+
+Une collection Postman est fournie.
+
+---
+
+# Équipe
+
+Projet réalisé dans le cadre de la formation Développeur Web et Web Mobile.
+
+CivicTech 2026.
